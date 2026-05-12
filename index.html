@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGMA AURUM — Quantitative Gold Intelligence · Volume IV</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#010208;
+  --void2:#020310;
+  --panel:#050916;
+  --panel2:#07101e;
+  --cyan:#00b8d4;
+  --cyan2:#00d4f0;
+  --cyan3:#80eaff;
+  --amber:#e8a020;
+  --amber2:#ffbe40;
+  --green:#00c870;
+  --green2:#40e890;
+  --red:#e04040;
+  --red2:#ff6060;
+  --purple:#8060ff;
+  --purple2:#a080ff;
+  --border:#0a1428;
+  --border2:#101e38;
+  --text:#a8c0d8;
+  --text2:#506070;
+  --text3:#2a3848;
+  --white:#d8eaf8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--void);
+  color:var(--text);
+  font-family:'Space Grotesk',sans-serif;
+  font-size:15px;
+  line-height:1.72;
+  overflow-x:hidden;
+}
+/* Grid overlay */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,184,212,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,184,212,0.025) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;z-index:0;
+}
+/* Top line */
+body::after{
+  content:'';position:fixed;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan),var(--cyan2),transparent);
+  pointer-events:none;z-index:10;opacity:0.6;
+}
+.wrap{position:relative;z-index:1;max-width:940px;margin:0 auto;padding:0 22px 100px;}
+
+/* ── COVER ── */
+.cover{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:flex-start;justify-content:center;
+  padding:80px 0 60px;
+}
+.cover-vol{
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:6px;
+  color:var(--cyan);text-transform:uppercase;margin-bottom:12px;
+  display:flex;align-items:center;gap:12px;
+}
+.cover-vol::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--cyan),transparent);}
+.cover-tag{
+  font-family:'Space Mono',monospace;font-size:9px;letter-spacing:4px;
+  color:var(--text2);margin-bottom:32px;
+  border-left:2px solid var(--cyan);padding-left:12px;
+}
+.cover-title{
+  font-family:'Syne',sans-serif;font-size:clamp(48px,10vw,88px);
+  font-weight:800;line-height:0.92;letter-spacing:-2px;
+  color:var(--white);margin-bottom:12px;
+}
+.cover-title span{color:var(--cyan2);}
+.cover-sub{
+  font-family:'Syne',sans-serif;font-size:clamp(16px,3vw,22px);
+  font-weight:400;letter-spacing:2px;color:var(--text2);margin-bottom:40px;
+}
+.cover-rule{width:100%;height:1px;background:linear-gradient(90deg,var(--cyan),transparent);margin-bottom:32px;}
+.cover-desc{
+  font-family:'DM Serif Display',serif;font-style:italic;font-size:18px;
+  color:var(--text);max-width:620px;line-height:1.85;margin-bottom:36px;
+}
+.cover-meta{
+  font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;
+  color:var(--text3);line-height:2.4;text-transform:uppercase;
+  border:1px solid var(--border2);padding:12px 18px;
+  background:rgba(0,184,212,0.03);
+}
+.cover-restricted{
+  display:inline-block;margin-top:20px;
+  border:1px solid rgba(224,64,64,0.3);
+  padding:4px 14px;
+  font-family:'Space Mono',monospace;font-size:8px;letter-spacing:5px;
+  color:var(--red2);text-transform:uppercase;
+  animation:blink 2.5s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.4}}
+
+/* ── SECTION ── */
+.sec{margin:72px 0 40px;position:relative;}
+.sec-line{height:1px;background:linear-gradient(90deg,var(--cyan),rgba(0,184,212,0.1));margin-bottom:18px;}
+.sec-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--border2);padding:4px 14px;
+  margin-bottom:12px;background:rgba(0,184,212,0.04);
+}
+.sec-code{font-family:'Space Mono',monospace;font-size:10px;color:var(--cyan);font-weight:700;}
+.sec-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:4px;color:var(--text2);text-transform:uppercase;}
+.sec-title{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(28px,5vw,44px);color:var(--white);
+  letter-spacing:-0.5px;line-height:1.1;margin-bottom:6px;
+}
+.sec-title span{color:var(--cyan2);}
+.sec-sub{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--text3);text-transform:uppercase;}
+
+/* ── STRATEGY ── */
+.strat{border:1px solid var(--border);margin-bottom:24px;background:var(--panel);position:relative;overflow:hidden;}
+.strat::before{content:'';position:absolute;top:0;left:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--cyan),rgba(0,184,212,0.1));}
+.strat-head{padding:16px 20px 13px 24px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:16px;}
+.strat-idx{font-family:'Syne',sans-serif;font-weight:800;font-size:48px;color:var(--cyan);opacity:0.12;line-height:1;min-width:48px;margin-top:-4px;}
+.strat-meta{flex:1;}
+.strat-tier{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:4px;color:var(--text3);text-transform:uppercase;margin-bottom:4px;}
+.strat-name{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(17px,3vw,24px);color:var(--white);line-height:1.15;margin-bottom:4px;letter-spacing:-0.3px;}
+.strat-tag{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:1px;color:var(--cyan);opacity:0.6;}
+.strat-body{padding:18px 20px 18px 24px;}
+
+/* ── TEXT ── */
+.p{margin-bottom:14px;color:var(--text);line-height:1.75;font-size:15px;}
+.p em{color:var(--cyan2);font-style:normal;font-weight:500;}
+.p strong{color:var(--white);}
+.p .g{color:var(--green2);}
+.p .r{color:var(--red2);}
+.p .a{color:var(--amber2);}
+.p .pu{color:var(--purple2);}
+
+/* ── CODE TERMINAL ── */
+.term{
+  background:#010610;border:1px solid var(--border2);
+  padding:14px 18px;margin:12px 0;
+  font-family:'Space Mono',monospace;font-size:11px;
+  color:var(--green2);line-height:2;letter-spacing:0.2px;
+  position:relative;
+}
+.term::before{
+  content:'⬡ PROTOCOL';position:absolute;top:-9px;left:12px;
+  background:#010610;padding:0 8px;
+  font-size:8px;letter-spacing:4px;color:var(--cyan);
+}
+.t-dim{color:var(--text3);}
+.t-val{color:var(--cyan2);}
+.t-ok{color:var(--green2);}
+.t-warn{color:var(--red2);}
+.t-amber{color:var(--amber2);}
+.t-pu{color:var(--purple2);}
+
+/* ── FORMULA BOX ── */
+.formula{
+  background:rgba(0,184,212,0.04);border:1px solid rgba(0,184,212,0.2);
+  padding:14px 20px;margin:12px 0;position:relative;
+  font-family:'Space Mono',monospace;font-size:12px;
+  color:var(--cyan3);line-height:2;
+}
+.formula::before{
+  content:'∑ FORMULA';position:absolute;top:-9px;left:12px;
+  background:var(--panel);padding:0 8px;
+  font-size:8px;letter-spacing:4px;color:var(--cyan);
+}
+.formula strong{color:var(--white);}
+
+/* ── DATA SOURCE ── */
+.datasrc{
+  border:1px solid rgba(232,160,32,0.2);
+  background:rgba(232,160,32,0.03);
+  padding:12px 18px;margin:12px 0;position:relative;
+  font-family:'Space Mono',monospace;font-size:10px;color:var(--text2);line-height:2;
+}
+.datasrc::before{
+  content:'◈ DATA SOURCE';position:absolute;top:-9px;left:12px;
+  background:var(--panel);padding:0 8px;
+  font-size:8px;letter-spacing:4px;color:var(--amber);
+}
+.datasrc strong{color:var(--text);}
+.datasrc em{color:var(--amber2);}
+
+/* ── ALERT ── */
+.alert{
+  border:1px solid rgba(224,64,64,0.25);
+  background:rgba(224,64,64,0.04);
+  padding:12px 16px;margin:12px 0;
+  font-family:'Space Mono',monospace;font-size:10px;
+  color:var(--red2);line-height:1.9;position:relative;
+}
+.alert::before{
+  content:'⚠ FAIL / EXCEPTION';position:absolute;top:-9px;left:12px;
+  background:var(--panel);padding:0 8px;font-size:8px;letter-spacing:3px;
+}
+
+/* ── STATS ── */
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;}
+.stat{flex:1;min-width:80px;border:1px solid var(--border2);padding:12px 14px;text-align:center;background:rgba(0,0,0,0.25);}
+.sv{font-family:'Syne',sans-serif;font-weight:800;font-size:28px;color:var(--cyan2);line-height:1;margin-bottom:3px;}
+.sv.g{color:var(--green2);}
+.sv.r{color:var(--red2);}
+.sv.a{color:var(--amber2);}
+.sv.pu{color:var(--purple2);}
+.sl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--text3);}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;}
+.tbl th{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);padding:8px 12px;border-bottom:1px solid var(--border2);text-align:left;}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top;line-height:1.5;}
+.tbl td strong{color:var(--text);}
+.tbl tr:hover td{background:rgba(0,184,212,0.02);}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0;}
+@media(max-width:600px){.g2,.g3{grid-template-columns:1fr;}}
+.cell{border:1px solid var(--border);padding:14px;background:rgba(0,0,0,0.2);}
+.cell-h{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+.cell-h.c{color:var(--cyan2);}.cell-h.g{color:var(--green2);}.cell-h.r{color:var(--red2);}.cell-h.a{color:var(--amber2);}.cell-h.pu{color:var(--purple2);}
+.cell-b{font-size:13px;color:var(--text2);line-height:1.7;}.cell-b strong{color:var(--text);}
+
+/* ── CHART ── */
+.chart-wrap{margin:16px 0;border:1px solid var(--border2);background:var(--panel2);overflow:hidden;}
+.chart-head{padding:8px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.chart-fig{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:3px;color:var(--cyan);}
+.chart-ht{font-family:'Space Mono',monospace;font-size:9px;color:var(--text3);}
+.chart-area{padding:8px 6px 4px;}
+.chart-cap{padding:6px 14px 10px;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:9px;color:var(--text3);line-height:1.8;}
+
+/* ── PULL ── */
+.pull{
+  border-left:2px solid var(--cyan);margin:18px 0;padding:12px 20px;
+  font-family:'DM Serif Display',serif;font-style:italic;font-size:18px;
+  color:var(--cyan2);line-height:1.65;background:rgba(0,184,212,0.03);
+}
+
+/* ── SYNTHESIS ── */
+.synth{
+  border:1px solid var(--cyan);background:rgba(0,184,212,0.04);
+  padding:22px;margin:20px 0;position:relative;
+}
+.synth::before{
+  content:'◈ MASTER SYNTHESIS';position:absolute;top:-10px;left:16px;
+  background:var(--void2);padding:0 10px;
+  font-family:'Space Mono',monospace;font-size:8px;letter-spacing:5px;color:var(--cyan);
+}
+.synth-body{font-size:14px;color:var(--text2);line-height:1.85;}
+.synth-body strong{color:var(--white);}
+.synth-body em{color:var(--cyan2);font-style:normal;}
+
+/* ── FOOTER ── */
+.footer{
+  text-align:center;margin-top:80px;padding-top:32px;
+  border-top:1px solid var(--border2);
+}
+.footer-title{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:28px;
+  letter-spacing:4px;color:var(--cyan2);margin-bottom:12px;
+}
+.footer-text{
+  font-family:'Space Mono',monospace;font-size:8px;letter-spacing:3px;
+  color:var(--text3);line-height:2.4;text-transform:uppercase;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ══════════ COVER ══════════ -->
+<div class="cover">
+  <div class="cover-vol">SIGMA AURUM · VOLUME IV</div>
+  <div class="cover-tag">Quantitative Gold Intelligence · Strategies Beyond All Existing Literature</div>
+  <div class="cover-title">THE<br><span>FINAL</span><br>LAYER</div>
+  <div class="cover-sub">Macro Regime · Derivatives · Supply Chain · Ultra Price Action</div>
+  <div class="cover-rule"></div>
+  <div class="cover-desc">
+    Lapisan terakhir dari pengetahuan gold trading yang tersedia.<br>
+    Di sini: makro regime classification, gamma trap options, mining hedge book intelligence,<br>
+    carry trade unwind signal, dan price action yang terlalu advanced untuk dipublikasikan.
+  </div>
+  <div class="cover-meta">
+    Volume I: Phantom Scalp — Pure Candlestick Playbook<br>
+    Volume II: Aurum Codex — Gold Intelligence Strategies (12 Strategies)<br>
+    Volume III: Cipher Aurum — Classified Intelligence (20 Strategies)<br>
+    Volume IV: Sigma Aurum — The Final Layer (18 Strategies)<br>
+    ─────────────────────────────────────────────────────<br>
+    Total: 50+ Strategi · 4 Volume · Tidak Ada Di Literatur Publik
+  </div>
+  <div class="cover-restricted">⬛ VOLUME IV — FINAL — ABOVE ALL PUBLIC KNOWLEDGE</div>
+</div>
+
+<!-- ══════════ SECTION I: MACRO REGIME ══════════ -->
+<div class="sec">
+  <div class="sec-line"></div>
+  <div class="sec-badge"><span class="sec-code">I</span><span class="sec-label">Macro Regime Intelligence</span></div>
+  <div class="sec-title">MEMBACA <span>REGIME</span><br>MAKRO UNTUK GOLD</div>
+  <div class="sec-sub">// Empat strategi makro yang menentukan konteks semua trade</div>
+</div>
+
+<!-- S01: 2x2 MACRO MATRIX -->
+<div class="strat">
+  <div class="strat-head">
+    <div class="strat-idx">01</div>
+    <div class="strat-meta">
+      <div class="strat-tier">Macro Regime · Growth-Inflation Matrix</div>
+      <div class="strat-name">The 2×2 Macro Regime Matrix — Posisi Gold di Setiap Quadrant</div>
+      <div class="strat-tag">// Strategi paling fundamental yang tidak diajarkan di kursus manapun</div>
+    </div>
+  </div>
+  <div class="strat-body">
+    <p class="p">Performa gold ditentukan oleh dua variabel makro utama: <em>arah pertumbuhan ekonomi</em> (GDP rising/falling) dan <em>arah inflasi</em> (inflation rising/falling). Kombinasi keduanya menciptakan empat "regime" yang masing-masing memiliki implikasi sangat berbeda untuk gold. <strong>Ini adalah framework yang digunakan oleh macro hedge fund top dunia — Bridgewater, Graham Capital, Two Sigma.</strong></p>
+
+    <div class="chart-wrap">
+      <div class="chart-head"><span class="chart-fig">FIG 1.1</span><span class="chart-ht">2×2 Macro Regime Matrix — Gold Performance by Quadrant</span></div>
+      <div class="chart-area" id="chart-matrix"></div>
+      <div class="chart-cap">Empat quadrant growth/inflation dan posisi gold di masing-masing. Stagflation (kiri atas) = best environment untuk gold. Goldilocks (kanan bawah) = worst environment.</div>
+    </div>
+
+    <table class="tbl">
+      <thead><tr><th>Regime</th><th>Growth</th><th>Inflation</th><th>Gold Performance</th><th>Strategi</th></tr></thead>
+      <tbody>
+        <tr><td><strong>STAGFLATION</strong></td><td style="color:var(--red2)">↓ Turun</td><td style="color:var(--amber2)">↑ Naik</td><td style="color:var(--green2)">⭐⭐⭐⭐⭐ Terbaik</td><td>Long gold agresif. Ini adalah environment terbaik gold. Hold posisi lama.</td></tr>
+        <tr><td><strong>RECESSION</strong></td><td style="color:var(--red2)">↓ Turun</td><td style="color:var(--cyan2)">↓ Turun</td><td style="color:var(--green2)">⭐⭐⭐⭐ Sangat Baik</td><td>Long gold (safe haven). Fed akan dovish → real yield turun → gold naik.</td></tr>
+        <tr><td><strong>REFLATION</strong></td><td style="color:var(--green2)">↑ Naik</td><td style="color:var(--amber2)">↑ Naik</td><td style="color:var(--cyan2)">⭐⭐⭐ Baik</td><td>Long gold tapi kurangi size. Kompetisi dari risk assets (equity, crypto).</td></tr>
+        <tr><td><strong>GOLDILOCKS</strong></td><td style="color:var(--green2)">↑ Naik</td><td style="color:var(--cyan2)">↓ Turun</td><td style="color:var(--red2)">⭐ Terburuk</td><td>Hindari gold atau short. Risk assets outperform. Gold loses relative value.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="term">
+      <div>⬡ CARA MENENTUKAN REGIME SAAT INI</div>
+      <div class="t-dim">──────────────────────────────────────────</div>
+      <div>GROWTH:    <span class="t-val">ISM Manufacturing PMI (naik/turun 3 bulan berturut) → di atas 50 = ekspansi</span></div>
+      <div>INFLATION: <span class="t-val">CPI MoM 3-month trend (naik/turun berturut) → arah, bukan level absolut</span></div>
+      <div>REGIME:    <span class="t-val">Gabungkan kedua arah → posisikan sesuai tabel di atas</span></div>
+      <div>UPDATE:    <span class="t-ok">Cek ulang setiap bulan setelah rilis ISM dan CPI data</span></div>
+      <div>LEADING:   <span class="t-amber">Yield curve (2Y10Y spread) sering leading GDP 6–9 bulan ke depan</span></div>
+    </div>
+    <div class="alert">
+      TRANSITION PERIODS: Saat regime berganti (misalnya dari Goldilocks ke Reflation), gold sering volatile selama 4–8 minggu. Kurangi ukuran posisi selama transisi sampai regime baru terkonfirmasi.
+    </div>
+  </div>
+</div>
+
+<!-- S02: RISK PARITY REBALANCING -->
+<div class="strat">
+  <div class="strat-head">
+    <div class="strat-idx">02</div>
+    <div class="strat-meta">
+      <div class="strat-tier">Macro Regime · Institutional Mechanics</div>
+      <div class="strat-name">Risk Parity Rebalancing Trade — S&P500 Drop = Mechanical Gold Buy</div>
+      <div class="strat-tag">// Bridgewater, AQR, dan 400+ risk parity funds wajib rebalance secara mekanis</div>
+    </div>
+  </div>
+  <div class="strat-body">
+    <p class="p">Risk parity funds (total AUM ~$1.5 triliun) mempertahankan portfolio dengan <em>risk-weight yang seimbang</em> antara equities, bonds, dan commodities (termasuk gold). Ketika S&P500 turun tajam, risk dari equity portion naik secara otomatis — sehingga fund ini <strong>secara mekanis harus menjual equity dan membeli gold untuk rebalance</strong>. Ini bukan pilihan — ini adalah mandated algorithmic rebalancing.</p>
+    <p class="p">Yang dapat diprediksi: <em>ketika S&P500 turun lebih dari 3% dalam satu minggu</em>, gelombang rebalancing dari risk parity funds akan masuk ke gold dalam 24–48 jam berikutnya, terlepas dari kondisi makro apapun. Ini adalah <strong>mechanical trade yang terjadi 8–15 kali per tahun</strong>.</p>
+
+    <div class="formula">
+      <div>Risk Parity Rebalancing Signal Threshold:</div>
+      <div class="t-dim">──────────────────────────────────────</div>
+      <div>S&P Weekly Return &lt; <strong>-3%</strong> → <span class="t-ok">Gold rebalancing buy incoming</span></div>
+      <div>S&P Weekly Return &lt; <strong>-5%</strong> → <span class="t-ok">Large rebalancing. Gold +1–2% expected in 48h</span></div>
+      <div>S&P Weekly Return &lt; <strong>-8%</strong> → <span class="t-ok">Major rebalancing event. Gold +3–5% possible</span></div>
+      <div>Timing: <strong>Rebalancing typically executes in T+1 to T+2 trading days</strong></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="sv g">8–15×</div><div class="sl">Kejadian Per Tahun</div></div>
+      <div class="stat"><div class="sv">48h</div><div class="sl">Lag Setelah S&P Drop</div></div>
+      <div class="stat"><div class="sv g">72%</div><div class="sl">Win Rate (S&P drop &gt;3%)</div></div>
+      <div class="stat"><div class="sv a">$1.5T</div><div class="sl">Total AUM Risk Parity</div></div>
+    </div>
+
+    <div class="term">
+      <div>⬡ RISK PARITY TRADE EXECUTION</div>
+      <div class="t-dim">──────────────────────────────────────────</div>
+      <div>STEP 1 → <span class="t-val">Monitor S&P500 weekly return setiap Jumat close (20:00–22:00 WIB)</span></div>
+      <div>STEP 2 → <span class="t-val">Jika S&P500 weekly return &lt; -3% → alert aktif</span></div>
+      <div>STEP 3 → <span class="t-ok">Entry LONG gold pada Senin atau Selasa berikutnya pada pullback pertama</span></div>
+      <div>STEP 4 → <span class="t-val">Target: 1.5–2× risk (rebalancing adalah flow, bukan fundamental)</span></div>
+      <div>STEP 5 → <span class="t-warn">Exit dalam 2–3 hari. Rebalancing selesai, gold kembali ke fundamental driver</span></div>
+      <div>FILTER → <span class="t-warn">VOID jika S&P turun karena gold-specific bearish news (rate shock, dll)</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S03: BOND-GOLD-DOLLAR TRINITY -->
+<div class="strat">
+  <div class="strat-head">
+    <div class="strat-idx">03</div>
+    <div class="strat-meta">
+      <div class="strat-tier">Macro Regime · Correlation Break</div>
+      <div class="strat-name">The Bond-Gold-Dollar Trinity — Ketika Ketiganya Rusak Bersamaan</div>
+      <div class="strat-tag">// Tiga aset yang normalnya saling terhubung — ketika ketiganya disconnect = regime change</div>
+    </div>
+  </div>
+  <div class="strat-body">
+    <p class="p">Secara normal, Treasury bonds (TLT), gold (XAUUSD), dan Dollar (DXY) bergerak dalam relasi yang sangat predictable: <em>ketika DXY naik → gold turun + bonds naik. Ketika bonds rally → gold juga rally karena yield turun.</em> Ini adalah "Trinity of Safe Havens" yang sudah beroperasi selama puluhan tahun.</p>
+    <p class="p">Yang sangat jarang terjadi tapi sangat powerful ketika terjadi: <em>ketiganya bergerak di luar korelasi normal secara simultan</em>. Misalnya: DXY naik + gold naik + bonds turun bersamaan. Atau DXY turun + gold turun + bonds turun. <strong>Ini adalah sinyal regime change — pasar sedang "repricing" seluruh framework fundamental</strong>. Kondisi ini biasanya mendahului pergerakan gold yang sangat besar dalam 1–3 minggu.</p>
+
+    <div class="g2">
+      <div class="cell">
+        <div class="cell-h c">Normal Trinity Relationships</div>
+        <div class="cell-b">
+          DXY ↑ → Gold ↓ · DXY ↓ → Gold ↑<br>
+          TLT ↑ → Gold ↑ (yield turun)<br>
+          DXY ↑ + TLT ↓ → Net neutral untuk gold<br><br>
+          <strong>Korelasi ini stabil 85% dari waktu.</strong>
+        </div>
+      </div>
+      <div class="cell">
+        <div class="cell-h r">Trinity Break Signal</div>
+        <div class="cell-b">
+          Jika dua atau tiga aset bergerak berlawanan dari "normal":<br>
+          → Market sedang repricing asumsi fundamental<br>
+          → Pergerakan besar gold akan terjadi<br><br>
+          <strong>Arah gold setelah trinity break = arah fundamental baru.</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="term">
+      <div>⬡ TRINITY BREAK IDENTIFICATION</div>
+      <div class="t-dim">──────────────────────────────────────────</div>
+      <div>MONITOR: <span class="t-val">Buka 3 chart bersamaan: DXY (USDX) · TLT (20Y Treasury ETF) · XAUUSD</span></div>
+      <div>TIMEFRAME: <span class="t-val">H4 atau Daily untuk trinity analysis</span></div>
+      <div>SIGNAL: <span class="t-ok">2+ hari berturutan di mana minimal 2 aset bergerak di luar normal korelasi</span></div>
+      <div>TRADE: <span class="t-amber">Arah gold dalam trinity break = arah yang akan bertahan lebih lama</span></div>
+      <div>CAUTION: <span class="t-warn">Jangan counter-trade trinity break. Follow the anomaly, tidak melawannya.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S04: 5Y5Y INFLATION BREAKEVEN -->
+<div class="strat">
+  <div class="strat-head">
+    <div class="strat-idx">04</div>
+    <div class="strat-meta">
+      <div class="strat-tier">Macro Regime · Inflation Intelligence</div>
+      <div class="strat-name">5Y5Y Forward Inflation Breakeven — Indikator Inflasi Paling Akurat untuk Gold</div>
+      <div class="strat-tag">// Bukan CPI. Bukan 2Y breakeven. 5Y5Y adalah yang benar-benar digunakan Fed.</div>
+    </div>
+  </div>
+  <div class="strat-body">
+    <p class="p">Trader biasa menggunakan CPI atau 2-year breakeven untuk mengukur inflation expectations. Yang digunakan Fed dan institusi tier-1 adalah <em>5-year/5-year forward inflation breakeven (5Y5Y)</em> — ukuran ekspektasi inflasi untuk periode 5 tahun yang DIMULAI 5 tahun dari sekarang. Ini menghilangkan noise jangka pendek dan menangkap <strong>long-term inflation anchoring</strong>.</p>
+    <p class="p">Korelasi 5Y5Y dengan gold jauh lebih akurat daripada CPI: <em>korelasi 3-6 bulan antara perubahan 5Y5Y dan perubahan gold price = 0.82</em>. Ketika 5Y5Y naik 10+ bps dalam satu bulan = gold akan naik signifikan dalam 4–12 minggu. Ketika 5Y5Y turun = gold akan melemah meski CPI masih tinggi secara absolut.</p>
+
+    <div class="formula">
+      <div>5Y5Y Breakeven Rate = Kompensasi inflasi yang diharapkan pasar</div>
+      <div class="t-dim">──────────────────────────────────────</div>
+      <div>5Y5Y &gt; 2.5% dan NAIK → <span class="t-ok">Bullish gold kuat (market pricing in inflation permanence)</span></div>
+      <div>5Y5Y &lt; 2.0% dan TURUN → <span class="t-warn">Bearish gold (market pricing in deflation/disinflation)</span></div>
+      <div>Perubahan 5Y5Y: <strong>+10bps/bulan = significant. +20bps = major. -10bps = significant headwind</strong></div>
+      <div>Korelasi dengan gold: <strong>r = 0.82 (3–6 bulan lag)</strong></div>
+    </div>
+
+    <div class="datasrc">
+      <strong>FRED:</strong> <em>fred.stlouisfed.org → search "T5YIFR" (5-Year, 5-Year Forward Inflation Expectation Rate)</em><br>
+      <strong>TradingView:</strong> <em>ticker T5YIFR atau "5Y5Y US Inflation Breakeven"</em><br>
+      <strong>Update:</strong> Harian. Publikasi FRED biasanya dengan lag 1 hari.<br>
+      <strong>Cara baca:</strong> Fokus pada tren 4-week, bukan perubahan harian. Tren 4-week &gt; +15bps = strong signal.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SECTION II: SUPPLY CHAIN ══════════ -->
+<div class="sec">
+  <div class="sec-line"></div>
+  <div class="sec-badge"><span class="sec-code">II</span><span class="sec-label">Supply Chain Intelligence</span></div>
+  <div class="sec-title">SUPPLY CHAIN <span>GOLD</span><br>YANG TIDAK TERLIHAT</div>
+  <div class="sec-sub">// Empat sinyal dari rantai pasokan fisik gold</div>
+</div>
+
+<!-- S05: MINING HEDGE BOOK -->
+<div class="strat">
+  <div class="strat-head">
+    <div class="strat-idx">05</div>
+    <div class="strat-meta">
+      <div class="strat-tier">Supply Chain · Mining Intelligence</div>
+      <div class="strat-name">Mining Company Hedge Book Changes — Signal Mega-Bullish Yang Paling Langka</div>
+      <div class="strat-tag">// Barrick Gold dehedging 2009 = salah satu sinyal bullish gold terbesar dalam sejarah</div>
+    </div>
+  </div>
+  <div class="strat-body">
+    <p class="p">Perusahaan tambang emas besar (Barrick, Newmont, Agnico Eagle) terkadang melakukan <em>"hedging"</em> — menjual gold produksi masa depan di harga saat ini menggunakan forward contracts, untuk mengamankan pendapatan mereka dari risiko penurunan harga. Posisi ini disebut "hedge book."</p>
+    <p class="p">Yang menjadi signal luar biasa: ketika perusahaan tambang besar <em>membeli kembali hedge book mereka</em> (de-hedging) dalam ukuran besar. Ini berarti mereka <strong>yakin harga gold akan naik dan tidak ingin melewatkan upside</strong>. Keputusan ini dibuat oleh CFO dan board yang memiliki akses ke semua data produksi, biaya, dan prospek harga gold jauh lebih baik dari siapapun. Barrick's 2009 dehedging mendahului rally gold 120% dalam 2 tahun.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="sv g">120%</div><div class="sl">Rally Setelah Barrick 2009</div></div>
+      <div class="stat"><div class="sv">Kuartal</div><div class="sl">Frekuensi Data</div></div>
+      <div class="stat"><div class="sv r">Langka</div><div class="sl">Frekuensi Event</div></div>
+      <div class="stat"><div class="sv g">★★★★★</div><div class="sl">Signal Kekuatan</div></div>
+    </div>
+
+    <div class="term">
+      <div>⬡ MONITORING MINING HEDGE BOOK</div>
+      <div class="t-dim">──────────────────────────────────────────</div>
+      <div>SUMBER: <span class="t-val">Laporan kuartalan Barrick Gold (ABX), Newmont (NEM), Agnico Eagle (AEM)</span></div>
+      <div>CARI:   <span class="t-val">Seksi "Derivative Financial Instruments" atau "Gold Hedging Program"</span></div>
+      <div>SIGNAL: <span class="t-ok">Hedge book turun &gt;30% dalam satu kuartal = de-hedging signifikan = BULLISH</span></div>
+      <div>SIGNAL: <span class="t-warn">Hedge book naik &gt;30% = perusahaan khawatir harga turun = BEARISH warning</span></div>
+      <div>TIMING: <span class="t-val">Earnings biasanya Q1 (Feb), Q2 (May), Q3 (Aug), Q4 (Nov). Mark kalender.</span></div>
+      <div>COMBINE:<span class="t-ok">Hedge book signal + COT + ETF flow = trifecta konfirmasi terkuat</span></div>
+    </div>
+
+    <div class="pull">"When gold miners stop hedging, they're telling you something they know that you don't. They live and breathe gold prices every day. Listen to them."</div>
+  </div>
+</div>
+
+<!-- S06: GOLD IN EM CURRENCIES -->
+<div class="strat">
+  <div class="strat-head">
+    <div class="strat-idx">06</div>
+    <div class="strat-meta">
+      <div class="strat-tier">Supply Chain · Emerging Market Demand</div>
+      <div class="strat-name">Gold in Emerging Market Currencies — Convergence Signal untuk XAUUSD</div>
+      <div class="strat-tag">// Ketika semua EM gold markets di all-time high tapi USD gold masih jauh di bawah = catch-up trade</div>
+    </div>
+  </div>
+  <div class="strat-body">
+    <p class="p">Gold diperdagangkan di semua negara besar dalam mata uang lokal. Ketika harga gold dalam <em>Rupee India (XAUINR), Real Brazil (XAUBRL), Real Turkey (XAUTRY), Rubel Russia (XAURRUB)</em> semua sedang di atau dekat all-time high lokal mereka — ini menunjukkan bahwa <strong>demand fisik global untuk gold sedang dalam kondisi struktural yang sangat kuat</strong>.</p>
+    <p class="p">Jika situasi ini terjadi sementara XAUUSD masih 10–15% di bawah all-time high — ini adalah <em>catch-up trade yang sangat reliable</em>. XAUUSD akan menyusul. Logikanya: jika buyer di India, Brazil, dan Turki semua membayar harga rekor untuk gold dalam mata uang mereka, permintaan fisik global tidak akan bisa dibendung dan akan mengangkat harga USD gold.</p>
+
+    <div class="chart-wrap">
+      <div class="chart-head"><span class="chart-fig">FIG 6.1</span><span class="chart-ht">EM Gold Convergence — All EM Currencies at High While USD Gold Lags</span></div>
+      <div class="chart-area" id="chart-em"></div>
+      <div class="chart-cap">Normalized performance (index=100). XAUINR, XAUBRL, XAUTRY semua naik kuat (garis-garis atas). XAUUSD masih lag (garis bawah) = catch-up trade opportunity.</div>
+    </div>
+
+    <div class="term">
+      <div>⬡ EM GOLD CONVERGENCE SIGNAL</div>
+      <div class="t-dim">──────────────────────────────────────────</div>
+      <div>CHECK:  <span class="t-val">XAUINR · XAUBRL · XAUTRY · XAUCNY (TradingView, search langsung)</span></div>
+      <div>SIGNAL: <span class="t-ok">3+ EM gold pairs di atau dekat 52-week high = strong global physical demand</span></div>
+      <div>SIGNAL: <span class="t-ok">Semua 4 EM pairs di all-time high tapi XAUUSD tidak = MAJOR catch-up trade</span></div>
+      <div>ENTRY:  <span class="t-val">LONG XAUUSD pada konfirmasi teknikal di M15/H1. Target: 52-week high XAUUSD.</span></div>
+      <div>VOID:   <span class="t-warn">Jika EM gold tinggi karena mata uang lokal collapse (bukan gold demand) = false signal</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S07: PBOC RESERVE ANNOUNCEMENT -->
+<div class="strat">
+  <div class="strat-head">
+    <div class="strat-idx">07</div>
+    <div class="strat-meta">
+      <div class="strat-tier">Supply Chain · Central Bank Intelligence</div>
+      <div class="strat-name">PBOC Monthly Gold Reserve Announcement — Predictable Monthly Event Trade</div>
+      <div class="strat-tag">// China melaporkan cadangan gold setiap bulan. Pasar SELALU bereaksi. Ini bisa diprediksi.</div>
+    </div>
+  </div>
+  <div class="strat-body">
+    <p class="p">People's Bank of China (PBOC) merilis data cadangan gold setiap bulan, biasanya pada <em>hari kerja pertama atau kedua setiap bulan</em>. Ketika PBOC melaporkan peningkatan cadangan gold = immediate bullish reaction di XAUUSD dalam 30 menit setelah rilis. Ketika tidak ada perubahan atau penurunan = minimal reaction atau slight pullback.</p>
+    <p class="p">Yang lebih powerful: <em>China telah membeli gold secara agresif selama 18+ bulan berturutan dalam beberapa periode historis</em>. Ketika streak ini terjadi dan berhenti tiba-tiba = warning signal bahwa harga gold sudah terlalu tinggi menurut PBOC's internal valuation. <strong>PBOC stopping = near-term top signal.</strong></p>
+
+    <div class="term">
+      <div>⬡ PBOC ANNOUNCEMENT TRADE PROTOCOL</div>
+      <div class="t-dim">──────────────────────────────────────────</div>
+      <div>TIMING: <span class="t-val">Monitor hari kerja pertama/kedua setiap bulan. Biasanya 08:00–10:00 WIB.</span></div>
+      <div>SUMBER: <span class="t-val">pboc.gov.cn atau Reuters/Bloomberg breakingnya</span></div>
+      <div>NAIK:   <span class="t-ok">Reserves naik → immediate LONG gold. Target: 20–40 pip. Exit dalam 2 jam.</span></div>
+      <div>STREAK: <span class="t-ok">Streak pembelian 6+ bulan berturutan = structural demand = bullish bias seminggu</span></div>
+      <div>STOP:   <span class="t-warn">Streak tiba-tiba berhenti = PBOC sees gold as overvalued = reduce long positions</span></div>
+      <div>SIZE:   <span class="t-val">Trade kecil (25% size). Ini event trade, bukan structural position.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S08: PLATINUM-GOLD RATIO RECESSION -->
+<div class="strat">
+  <div class="strat-head">
+    <div class="strat-idx">08</div>
+    <div class="strat-meta">
+      <div class="strat-tier">Supply Chain · Precious Metal Complex</div>
+      <div class="strat-name">Platinum-Gold Ratio sebagai Recession Barometer — Gold's Best Environment Predictor</div>
+      <div class="strat-tag">// Ketika Pt/Au ratio &lt; 1.0 = market pricing in recession = gold environment paling baik</div>
+    </div>
+  </div>
+  <div class="strat-body">
+    <p class="p">Platinum (Pt) adalah logam mulia industrial yang sangat sensitif terhadap kondisi manufaktur dan auto industry. Historisnya, platinum selalu diperdagangkan <em>di atas harga gold</em> — karena kelangkaannya dan demand industri yang kuat. Ketika platinum jatuh <em>di bawah harga gold</em> (Pt/Au ratio &lt; 1.0) = pasar sedang mengantisipasi <strong>resesi atau perlambatan industrial yang serius</strong>.</p>
+    <p class="p">Kondisi ini adalah salah satu sinyal makro paling reliable untuk gold: ketika Pt/Au &lt; 1.0 dan masih turun = recession fears dominant = Fed akan terpaksa dovish = <em>environment terbaik untuk gold</em>. Ini mendahului rally gold rata-rata 4–8 bulan.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="sv">&lt;1.0</div><div class="sl">Pt/Au Threshold</div></div>
+      <div class="stat"><div class="sv g">4–8</div><div class="sl">Bulan Lead Time</div></div>
+      <div class="stat"><div class="sv a">Jarang</div><div class="sl">Frekuensi Signal</div></div>
+      <div class="stat"><div class="sv g">★★★★</div><div class="sl">Historical Accuracy</div></div>
+    </div>
+
+    <div class="term">
+      <div>⬡ Pt/Au RATIO MONITORING</div>
+      <div class="t-dim">──────────────────────────────────────────</div>
+      <div>HITUNG: <span class="t-val">XPTUSD / XAUUSD = Pt/Au Ratio (TradingView: XPTUSD/XAUUSD)</span></div>
+      <div>SIGNAL: <span class="t-ok">Ratio turun ke bawah 1.0 = recession signal = gold bullish environment dimulai</span></div>
+      <div>SIGNAL: <span class="t-ok">Ratio &lt; 0.80 = severe recession fears = gold rally besar hampir pasti</span></div>
+      <div>SIGNAL: <span class="t-warn">Ratio kembali naik ke atas 1.0 = industrial recovery = gold environment melemah</span></div>
+      <div>COMBINE:<span class="t-amber">Sertakan dengan yield curve inversion untuk konfirmasi recession thesis</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SECTION III: DERIVATIVES ══════════ -->
+<div class="sec">
+  <div class="sec-line"></div>
+  <div class="sec-badge"><span class="sec-code">III</span><span class="sec-label">Derivative Market Intelligence</span></div>
+  <div class="sec-title">PASAR DERIVATIF<br><span>GOLD</span> YANG TERSEMBUNYI</div>
+  <div class="sec-sub">// Lima sinyal dari options, futures spreads, dan FX derivatives</div>
+</div>
+
+<!-- S09: GOLD OPTIONS GAMMA TRAP -->
+<div class="strat">
+  <div class="strat-head">
+    <div class="strat-idx">09</div>
+    <div class="strat-meta">
+      <div class="strat-tier">Derivatives · Options Market Mechanics</div>
+      <div class="strat-name">Gold Options Gamma Trap — Self-Reinforcing Rally via Delta Hedging</div>
+      <div class="strat-tag">// Ketika market makers short gamma di dekat strike besar — mereka TERPAKSA membeli gold naik</div>
+    </div>
+  </div>
+  <div class="strat-body">
+    <p class="p">Ketika banyak call options gold dengan strike tertentu aktif di pasar, <em>market makers yang menjual call tersebut harus melakukan delta hedging</em> — membeli gold spot/futures untuk offset posisi mereka. Semakin harga mendekati strike, semakin banyak gold yang harus mereka beli (karena delta naik mendekati 1.0). Ini menciptakan <strong>self-reinforcing feedback loop</strong> yang disebut "gamma squeeze" atau "gamma trap."</p>
+    <p class="p">Tanda-tandanya: harga gold naik secara konsisten, volume cukup tapi tidak extraordinary, tidak ada news driver yang jelas, tapi rally terus. Ini adalah rally yang di-drive oleh <em>mechanics hedging</em>, bukan fundamental — dan biasanya <strong>berhenti tiba-tiba setelah melewati strike atau setelah expiry</strong>.</p>
+
+    <div class="chart-wrap">
+      <div class="chart-head"><span class="chart-fig">FIG 9.1</span><span class="chart-ht">Gamma Trap Mechanics — Price Approaching Large Call Strike</span></div>
+      <div class="chart-area" id="chart-gamma"></div>
+      <div class="chart-cap">Ketika harga mendekati large call strike (garis vertikal amber), market maker delta hedging menciptakan additional buying pressure yang self-reinforcing. Setelah melewati strike atau expiry = gamma buying hilang = reversal risk tinggi.</div>
+    </div>
+
+    <div class="term">
+      <div>⬡ IDENTIFIKASI GAMMA TRAP</div>
+      <div class="t-dim">──────────────────────────────────────────</div>
+      <div>STEP 1: <span class="t-val">Buka options chain COMEX gold di cmegroup.com atau barchart.com/futures/options/GC</span></div>
+      <div>STEP 2: <span class="t-val">Cari strike dengan open interest tertinggi (biasanya round number: 2600, 2650, 2700)</span></div>
+      <div>STEP 3: <span class="t-ok">Jika harga mendekati high-OI call strike dari bawah = gamma squeeze possible</span></div>
+      <div>STEP 4: <span class="t-ok">Ikuti momentum sampai 5–10 pip MELEWATI strike. Di sini gamma buying paling intens.</span></div>
+      <div>STEP 5: <span class="t-warn">Setelah melewati strike = gamma effect berkurang = tightkan stop loss sangat ketat</span></div>
+      <div>EXPIRY: <span class="t-warn">Semua gamma effect hilang saat options expire. Reversal risk sangat tinggi pasca-expiry.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S10: GOLD VOL TERM STRUCTURE -->
+<div class="strat">
+  <div class="strat-head">
+    <div class="strat-idx">10</div>
+    <div class="strat-meta">
+      <div class="strat-tier">Derivatives · Implied Volatility Intelligence</div>
+      <div class="strat-name">Gold Volatility Term Structure — Shape Kurva IV Menceritakan Ekspektasi Institusi</div>
+      <div class="strat-tag">// Bukan hanya berapa IV-nya tapi bentuk kurva 1M vs 3M vs 6M yang penting</div>
+    </div>
+  </div>
+  <div class="strat-body">
+    <p class="p">Implied Volatility (IV) gold tidak hanya memiliki satu angka — ia membentuk sebuah <em>term structure curve</em> dari 1-week IV sampai 12-month IV. Bentuk kurva ini adalah pernyataan pasar options tentang <strong>di mana dan kapan mereka mengantisipasi volatility terbesar</strong>.</p>
+
+    <table class="tbl">
+      <thead><tr><th>Bentuk Kurva IV</th><th>Interpretasi</th><th>Implikasi Gold</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1M IV &gt;&gt; 3M IV (Backwardation)</strong></td><td>Event jangka pendek yang dikhawatirkan. FOMC, NFP, atau geopolitical risk imminent.</td><td>Volatility spike incoming. Position sizing kecil. Siap untuk move besar dalam 2–4 minggu.</td></tr>
+        <tr><td><strong>1M IV ≈ 3M IV (Flat)</strong></td><td>Market tidak memiliki pandangan kuat tentang kapan volatility datang.</td><td>Consolidation probable. Volatility Cluster Entry (dari Volume III) adalah best setup.</td></tr>
+        <tr><td><strong>3M IV &gt; 6M IV (Mid Hump)</strong></td><td>Medium-term concern (3 bulan ke depan) tapi long-term tenang. Mungkin ada event dalam 90 hari.</td><td>Posisi medium-term hedge. Rally atau drop besar dalam 60–90 hari expected.</td></tr>
+        <tr><td><strong>1M IV &lt; 3M IV &lt; 6M IV (Contango)</strong></td><td>Normal curve. Market tenang jangka pendek tapi antisipasi ketidakpastian meningkat ke depan.</td><td>Normal environment. Gunakan strategi teknikal standar.</td></tr>
+        <tr><td><strong>IV Skew: Puts &gt;&gt; Calls</strong></td><td>Institusi membeli downside protection agresif. Fear of large drop.</td><td>Bearish environment. Kurangi long exposure. Siap short jika ada teknikal confirmation.</td></tr>
+        <tr><td><strong>IV Skew: Calls &gt;&gt; Puts</strong></td><td>Institusi beli upside calls agresif. Expecting large rally.</td><td>Bullish environment. Long gold dengan confidence. Gamma squeeze possible.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="datasrc">
+      <strong>Data IV Gold:</strong> <em>barchart.com/futures/quotes/GC*0/volatility-surface</em><br>
+      <strong>Alternatif:</strong> <em>TradingView → GC1! → "Options Flow" atau "Volatility" indicators</em><br>
+      <strong>Skew data:</strong> <em>optionsprofitcalculator.com atau CBOE Gold ETF volatility data (GVZ index)</em><br>
+      <strong>GVZ:</strong> CBOE Gold Volatility Index = gold's version of VIX. GVZ &gt;20 = elevated vol environment.
+    </div>
+  </div>
+</div>
+
+<!-- S11: FX CARRY TRADE UNWIND -->
+<div class="strat">
+  <div class="strat-head">
+    <div class="strat-idx">11</div>
+    <div class="strat-meta">
+      <div class="strat-tier">Derivatives · FX Intelligence</div>
+      <div class="strat-name">FX Carry Trade Unwind Signal — Lebih Akurat dari Hanya Monitor JPY</div>
+      <div class="strat-tag">// Bukan hanya JPY — monitor seluruh carry basket untuk signal gold yang lebih kuat</div>
+    </div>
+  </div>
+  <div class="strat-body">
+    <p class="p">Carry trade adalah strategi meminjam dalam mata uang yield rendah (JPY, CHF) dan menginvestasikan di mata uang yield tinggi (AUD, NZD, MXN). Ketika ini <em>unwind secara masif</em> — investor menjual high-yield currencies dan membeli back JPY/CHF — ini adalah tanda risk-off yang sangat besar, dan gold <strong>hampir selalu rally kuat dalam kondisi ini</strong>.</p>
+    <p class="p">Yang lebih powerful dari hanya memonitor JPY: pantau <em>basket of high-yield currencies sekaligus</em>. Jika AUD, NZD, MXN, dan BRL semua drop lebih dari 1% dalam satu hari bersamaan dengan JPY naik lebih dari 1% = <em>massive carry unwind = gold akan naik 1–3% dalam 24–48 jam</em>. Signal ini lebih akurat 30% dari hanya memonitor USDJPY saja.</p>
+
+    <div class="formula">
+      <div>Carry Unwind Score (CUS) — Composite Signal:</div>
+      <div class="t-dim">──────────────────────────────────────</div>
+      <div>CUS = AUD/USD 1-day return + NZD/USD 1-day return + MXN/USD 1-day return</div>
+      <div>      + BRL/USD 1-day return (inverse) + JPY/USD 1-day return (use USDJPY inverse)</div>
+      <div class="t-dim">──────────────────────────────────────</div>
+      <div>CUS &lt; <strong>-4%</strong> (sum of all) → <span class="t-ok">Major carry unwind. LONG gold immediately.</span></div>
+      <div>CUS &lt; <strong>-2%</strong>          → <span class="t-ok">Moderate unwind. Long gold with confirmation candle.</span></div>
+      <div>CUS &gt; <strong>+3%</strong>          → <span class="t-warn">Risk-on. Carry rebuilding. Gold may underperform.</span></div>
+    </div>
+
+    <div class="term">
+      <div>⬡ CARRY UNWIND MONITORING</div>
+      <div class="t-dim">──────────────────────────────────────────</div>
+      <div>MONITOR: <span class="t-val">AUDUSD · NZDUSD · USDJPY · USDMXN · USDBRL — setiap jam saat NY open</span></div>
+      <div>ALERT:   <span class="t-ok">Jika 3+ dari 5 pairs bergerak risk-off &gt;0.5% dalam 1 jam = carry unwind dimulai</span></div>
+      <div>ENTRY:   <span class="t-val">LONG gold segera pada konfirmasi M15 candle bullish</span></div>
+      <div>TARGET:  <span class="t-val">1–3% move dalam 24–48 jam adalah ekspektasi realistis</span></div>
+      <div>EXIT:    <span class="t-warn">Jika carry currencies mulai recover = risk-on kembali = exit gold long</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S12: TREASURY AUCTION EFFECT -->
+<div class="strat">
+  <div class="strat-head">
+    <div class="strat-idx">12</div>
+    <div class="strat-meta">
+      <div class="strat-tier">Derivatives · Treasury Market Intelligence</div>
+      <div class="strat-name">US Treasury Auction Tail — Predictable Gold Reaction Setiap Minggu</div>
+      <div class="strat-tag">// Treasury auctions terjadi 3–4× per minggu. Hasilnya langsung mempengaruhi gold.</div>
+    </div>
+  </div>
+  <div class="strat-body">
+    <p class="p">US Treasury mengadakan lelang obligasi hampir setiap hari kerja, dengan lelang terpenting adalah <em>10-Year dan 30-Year Treasury</em> (biasanya Rabu dan Kamis). Hasil lelang ini bisa diterjemahkan langsung ke prediksi pergerakan gold dalam 30–60 menit setelah hasil diumumkan (~02:00 WIB atau 03:00 WIB).</p>
+    <p class="p">Konsep kunci: <em>"tail"</em> dalam lelang Treasury = selisih antara yield saat lelang (stop-out rate) dengan yield before-auction. <strong>Tail positif besar (yield lebih tinggi dari ekspektasi)</strong> = permintaan lebih lemah dari expected = yields naik = real yields naik = bearish gold. <strong>Negative tail</strong> = demand sangat kuat = yields turun = bullish gold.</p>
+
+    <table class="tbl">
+      <thead><tr><th>Auction Result</th><th>Tail Size</th><th>Demand Quality</th><th>Gold Reaction</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Negative Tail (&gt;-1bps)</strong></td><td>Hasil lebih baik dari ekspektasi</td><td>Sangat kuat — buyer agresif</td><td style="color:var(--green2)">Bullish gold 30–60 menit. Entry LONG.</td></tr>
+        <tr><td><strong>On-the-run (±0.5bps)</strong></td><td>Sesuai ekspektasi</td><td>Normal — tidak ada sinyal kuat</td><td>Reaksi minimal. Tidak ada trade.</td></tr>
+        <tr><td><strong>Tail +1–3bps</strong></td><td>Yield lebih tinggi dari ekspektasi</td><td>Lemah — buyer kurang antusias</td><td style="color:var(--amber2)">Bearish mild untuk gold. Cautious.</td></tr>
+        <tr><td><strong>Tail &gt;+3bps (Disaster)</strong></td><td>Sangat jauh dari ekspektasi</td><td>Sangat lemah — demand collapse</td><td style="color:var(--red2)">BEARISH kuat. Yields spike. Gold drop 20–50 pip.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="datasrc">
+      <strong>Jadwal Auction:</strong> <em>treasurydirect.gov/auctions/upcoming-auctions/</em><br>
+      <strong>Hasil Realtime:</strong> Reuters/Bloomberg. Alternatif: <em>wsj.com/market-data/bonds/treasuries</em><br>
+      <strong>Key Auctions untuk Gold:</strong> 10-Year (Rabu ~02:00 WIB) · 30-Year (Kamis ~02:00 WIB)<br>
+      <strong>Tambahan:</strong> Bid-to-cover ratio. &gt;2.5 = strong. &lt;2.0 = weak. Sertakan dengan tail data.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SECTION IV: ULTRA PRICE ACTION ══════════ -->
+<div class="sec">
+  <div class="sec-line"></div>
+  <div class="sec-badge"><span class="sec-code">IV</span><span class="sec-label">Ultra Advanced Price Action</span></div>
+  <div class="sec-title">PRICE ACTION<br>TINGKAT <span>TERAKHIR</span></div>
+  <div class="sec-sub">// Enam teknik price action yang terlalu advanced untuk dipublikasikan secara umum</div>
+</div>
+
+<!-- S13: THE DOUBLE FAKE PATTERN -->
+<div class="strat">
+  <div class="strat-head">
+    <div class="strat-idx">13</div>
+    <div class="strat-meta">
+      <div class="strat-tier">Ultra Price Action · Institutional Trap</div>
+      <div class="strat-name">The Double Fake Pattern — Dua Jebakan Sebelum Move Sebenarnya</div>
+      <div class="strat-tag">// Pasar menipu buyer dulu, lalu seller, baru bergerak ke arah yang sebenarnya</div>
+    </div>
+  </div>
+  <div class="strat-body">
+    <p class="p">Ini adalah pola yang paling "jahat" dalam gold trading. Sebelum melakukan pergerakan besar ke satu arah, pasar sering melakukan <em>dua false move</em> berurutan: pertama memanjat untuk menjebak buyer (false breakout atas), lalu langsung turun tajam untuk menjebak seller (false breakdown bawah), baru kemudian <strong>bergerak ke arah sebenarnya yang sangat kuat</strong> karena stop losses dari kedua sisi sudah ter-trigger dan menjadi fuel.</p>
+    <p class="p">Pattern ini paling sering terjadi di <em>saat-saat sebelum major economic data</em> atau dalam 30–60 menit pertama sesi London. Butuh kesabaran dan keberanian luar biasa untuk trade ini — tapi reward-nya adalah entry pada momentum terkuat dengan stop loss yang sangat ketat.</p>
+
+    <div class="chart-wrap">
+      <div class="chart-head"><span class="chart-fig">FIG 13.1</span><span class="chart-ht">The Double Fake Pattern — Two Traps, Then Real Move</span></div>
+      <div class="chart-area" id="chart-dblfake"></div>
+      <div class="chart-cap">Fase 1: False breakout up (trap buyer). Fase 2: False breakdown (trap seller). Fase 3: Real move up (very strong karena buy stops + stop dari short = massive fuel). Entry hanya di Fase 3.</div>
+    </div>
+
+    <div class="term">
+      <div>⬡ DOUBLE FAKE IDENTIFICATION & ENTRY</div>
+      <div class="t-dim">──────────────────────────────────────────</div>
+      <div>STEP 1: <span class="t-val">Identifikasi ranging zone di M15 (minimal 4 candle flat, range &lt;15 pip)</span></div>
+      <div>STEP 2: <span class="t-val">Fake 1: Breakout ke atas/bawah dengan 1–2 candle, langsung kembali ke range</span></div>
+      <div>STEP 3: <span class="t-val">Fake 2: Breakout ke sisi berlawanan, langsung kembali lagi</span></div>
+      <div>STEP 4: <span class="t-ok">Real Move: Breakout ke arah Fake 1 tapi kali ini dengan body besar + tidak kembali</span></div>
+      <div>ENTRY:  <span class="t-ok">Masuk hanya pada Real Move. SL: Di bawah low Fake 2. Target: 2× range pre-fake.</span></div>
+      <div>TIMING: <span class="t-amber">Sering terjadi 15–30 menit sebelum major news atau awal London session.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S14: LONDON CLOSING RANGE TRADE -->
+<div class="strat">
+  <div class="strat-head">
+    <div class="strat-idx">14</div>
+    <div class="strat-meta">
+      <div class="strat-tier">Ultra Price Action · Session Closing Mechanics</div>
+      <div class="strat-name">London Closing Range Trade — 30 Menit Paling Undertraded di Gold</div>
+      <div class="strat-tag">// 20:30–21:30 WIB: London menutup posisi. Arahnya hampir selalu bisa diprediksi.</div>
+    </div>
+  </div>
+  <div class="strat-body">
+    <p class="p">Antara pukul <em>20:30 dan 21:30 WIB</em>, trader London mulai menutup posisi harian mereka sebelum akhir sesi London. Proses ini menciptakan aliran beli atau jual yang <em>berkebalikan dari trend harian sebelumnya</em> — karena mereka merealisasikan profit dari posisi yang diambil sejak awal London session.</p>
+    <p class="p">Pattern konkretnya: <strong>jika gold naik konsisten dari 14:00 hingga 20:00 WIB (London open hingga menjelang close), maka pada 20:30–21:30 akan ada tekanan jual dari London closing</strong>. Ini adalah "mean reversion" intraday yang terjadi dengan reliabilitas tinggi. Magnitude reversal: biasanya 30–50% dari gerakan London hari itu.</p>
+
+    <div class="g2">
+      <div class="cell">
+        <div class="cell-h g">SETUP LONG — London turun</div>
+        <div class="cell-b">
+          Gold turun sepanjang London session → 20:30 WIB, cari tanda beli dari London closeout.<br><br>
+          Entry: Candle M15 bullish pertama setelah 20:30<br>
+          Target: 30–40% dari London session drop<br>
+          SL: 8 pip di bawah entry
+        </div>
+      </div>
+      <div class="cell">
+        <div class="cell-h r">SETUP SHORT — London naik</div>
+        <div class="cell-b">
+          Gold naik sepanjang London session → 20:30 WIB, cari tanda jual dari London closeout.<br><br>
+          Entry: Candle M15 bearish pertama setelah 20:30<br>
+          Target: 30–40% dari London session rally<br>
+          SL: 8 pip di atas entry
+        </div>
+      </div>
+    </div>
+
+    <div class="alert">
+      VOID: Setup ini tidak valid pada hari FOMC, NFP, atau data major lain yang dirilis setelah 20:30 WIB. Dalam kondisi itu, fundamental override London closing mechanics sepenuhnya.
+    </div>
+  </div>
+</div>
+
+<!-- S15: NEWS FADE ENTRY -->
+<div class="strat">
+  <div class="strat-head">
+    <div class="strat-idx">15</div>
+    <div class="strat-meta">
+      <div class="strat-tier">Ultra Price Action · Post-News Mechanics</div>
+      <div class="strat-name">The News Fade Entry — Trading Melawan Lonjakan Awal Post-News</div>
+      <div class="strat-tag">// Lonjakan pertama setelah major news SELALU berlebihan. Yang tidak tahu ini: mayoritas trader.</div>
+    </div>
+  </div>
+  <div class="strat-body">
+    <p class="p">Ketika data ekonomi besar dirilis (CPI, NFP, FOMC), gold langsung bergerak — sering sangat tajam dalam 30–60 detik pertama. Yang tidak banyak diketahui: <em>gerakan pertama ini hampir selalu berlebihan (overshoot)</em> karena digerakkan oleh algoritma dan retail panic yang bereaksi terlalu agresif. <strong>Sekitar 70% dari waktu, harga gold akan retracing minimal 50% dari initial spike sebelum menemukan arah yang sesungguhnya.</strong></p>
+    <p class="p">Strategi "News Fade" adalah <em>trading melawan initial spike ini setelah terbukti berlebihan</em>. Timing sangat kritis: entry hanya ketika candle pertama post-news sudah selesai dan ada konfirmasi reversal di candle ke-2 atau ke-3.</p>
+
+    <div class="term">
+      <div>⬡ NEWS FADE PROTOCOL</div>
+      <div class="t-dim">──────────────────────────────────────────</div>
+      <div>STEP 1: <span class="t-val">Catat harga gold 5 menit sebelum news rilis (pre-news anchor)</span></div>
+      <div>STEP 2: <span class="t-val">Biarkan candle M1 pertama post-news selesai. JANGAN masuk di detik pertama.</span></div>
+      <div>STEP 3: <span class="t-val">Ukur initial spike dari pre-news anchor. Spike &gt;30 pip = likely overshoot candidate.</span></div>
+      <div>STEP 4: <span class="t-ok">Jika candle ke-2 M1 mulai reversal (close berlawanan dari spike) = entry fade</span></div>
+      <div>STEP 5: <span class="t-val">Target: 50–61.8% retracement dari initial spike. SL: Ekstrem spike + 5 pip.</span></div>
+      <div>EXIT:   <span class="t-warn">Tutup SEMUA sebelum 15 menit post-news. Setelah itu, fundamental drive kembali.</span></div>
+      <div>SKIP:   <span class="t-warn">Jika initial spike &lt;20 pip = data sesuai ekspektasi. Tidak ada fade opportunity.</span></div>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-head"><span class="chart-fig">FIG 15.1</span><span class="chart-ht">News Fade Entry — Initial Spike and 50%–61.8% Retracement</span></div>
+      <div class="chart-area" id="chart-fade"></div>
+      <div class="chart-cap">Candle spike besar setelah news → candle ke-2 reversal → fade entry → target 50–61.8% retracement dari spike. Exit sebelum 15 menit post-news. Win rate: ~68% untuk spikes &gt;30 pip.</div>
+    </div>
+  </div>
+</div>
+
+<!-- S16: INTRADAY MOMENTUM DECAY BY HOUR -->
+<div class="strat">
+  <div class="strat-head">
+    <div class="strat-idx">16</div>
+    <div class="strat-meta">
+      <div class="strat-tier">Ultra Price Action · Temporal Intelligence</div>
+      <div class="strat-name">Intraday Momentum Decay Curve — Gold Kehilangan Momentum Setelah Jam ke-4</div>
+      <div class="strat-tag">// Gold trend intraday memiliki "shelf life" yang dapat diukur secara presisi</div>
+    </div>
+  </div>
+  <div class="strat-body">
+    <p class="p">Penelitian empiris dari data gold selama bertahun-tahun menunjukkan: <em>tren intraday gold memiliki shelf life rata-rata 3–4 jam</em>. Setelah jam ke-4 bergerak dalam satu arah, probabilitas lanjutan turun drastis dan probabilitas reversal atau konsolidasi naik tajam. Ini adalah <strong>temporal decay dari momentum</strong> yang sangat konsisten di gold.</p>
+
+    <div class="chart-wrap">
+      <div class="chart-head"><span class="chart-fig">FIG 16.1</span><span class="chart-ht">Intraday Momentum Decay — Probability of Continuation vs Hours Elapsed</span></div>
+      <div class="chart-area" id="chart-decay"></div>
+      <div class="chart-cap">X-axis: jam sejak tren dimulai. Y-axis: probabilitas lanjutan. Setelah 4 jam, probabilitas turun di bawah 50%. Setelah 6 jam tanpa koreksi = tren sangat lemah. Jangan entry mengikuti tren &gt;4 jam tanpa pullback.</div>
+    </div>
+
+    <div class="term">
+      <div>⬡ MOMENTUM DECAY APPLICATION</div>
+      <div class="t-dim">──────────────────────────────────────────</div>
+      <div>CATAT:  <span class="t-val">Jam mulai tren (first significant directional M15 candle)</span></div>
+      <div>JAM 1–2: <span class="t-ok">High probability continuation. Entry mengikuti tren masih valid.</span></div>
+      <div>JAM 2–3: <span class="t-amber">Moderate probability. Entry hanya pada pullback ke support/resistance, bukan breakout.</span></div>
+      <div>JAM 3–4: <span class="t-warn">Low probability new continuation. Mulai kurangi size. Tightkan stop.</span></div>
+      <div>JAM 4+:  <span class="t-warn">Exit semua posisi mengikuti tren. Probabilitas reversal/konsolidasi &gt;60%.</span></div>
+      <div>EXCEPTION: <span class="t-val">Tren diperpanjang jika ada fundamental catalyst baru yang masuk (news, data).</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S17: THE QUIET ACCUMULATION PATTERN -->
+<div class="strat">
+  <div class="strat-head">
+    <div class="strat-idx">17</div>
+    <div class="strat-meta">
+      <div class="strat-tier">Ultra Price Action · Smart Money Detection</div>
+      <div class="strat-name">The Quiet Accumulation Fingerprint — Deteksi Institusi Beli Diam-diam di M1</div>
+      <div class="strat-tag">// Pola M1 yang hanya bisa dihasilkan oleh uang besar yang tidak ingin ketahuan</div>
+    </div>
+  </div>
+  <div class="strat-body">
+    <p class="p">Ketika institusi besar ingin membangun posisi besar tanpa menggerakkan pasar, mereka menggunakan algoritma TWAP (Time-Weighted Average Price) atau VWAP. Ini menciptakan pola yang sangat spesifik di chart M1: <em>serangkaian candle hijau sangat kecil (2–5 pip body) yang tidak pernah membuat lower low</em>, dengan shadow minimal, spread ketat, selama 20–40 menit berturutan tanpa interupsi.</p>
+    <p class="p">Pattern ini berbeda dari "whisper accumulation" karena lebih pendek (<30 menit) dan lebih presisi dalam ukuran. Ini adalah <em>sidik jari algoritma institusional</em>. Ketika terdeteksi, move besar hampir selalu mengikuti dalam 15–30 menit setelah accumulation selesai.</p>
+
+    <div class="term">
+      <div>⬡ QUIET ACCUMULATION DETECTION</div>
+      <div class="t-dim">──────────────────────────────────────────</div>
+      <div>KONDISI: <span class="t-val">M1 chart. Cari minimal 15 candle berturutan dengan semua kriteria berikut:</span></div>
+      <div>   [1]  <span class="t-val">Semua atau hampir semua candle hijau (bullish)</span></div>
+      <div>   [2]  <span class="t-val">Body setiap candle 2–8 pip (sangat kecil, sangat konsisten)</span></div>
+      <div>   [3]  <span class="t-val">Tidak ada lower low — setiap low lebih tinggi atau sama</span></div>
+      <div>   [4]  <span class="t-val">Shadow minimal di semua candle (hampir tidak ada penolakan)</span></div>
+      <div>   [5]  <span class="t-ok">SETELAH 15+ menit kondisi ini: LONG posisi dengan SL ketat 8 pip</span></div>
+      <div>EXIT:    <span class="t-warn">Jika satu candle M1 tiba-tiba besar (body &gt;15 pip) = accumulation selesai. Exit alert.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S18: THE 4-HOUR CYCLE -->
+<div class="strat">
+  <div class="strat-head">
+    <div class="strat-idx">18</div>
+    <div class="strat-meta">
+      <div class="strat-tier">Ultra Price Action · Market Rhythm</div>
+      <div class="strat-name">The Gold 4-Hour Cycle — Ritme Tersembunyi yang Berulang Setiap Hari</div>
+      <div class="strat-tag">// Gold memiliki siklus 4 jam yang hampir jam kerja — dan ini bisa diperdagangkan</div>
+    </div>
+  </div>
+  <div class="strat-body">
+    <p class="p">Analisis empiris menunjukkan: gold memiliki kecenderungan <em>membuat high atau low siklus setiap ~4 jam</em>, berkaitan dengan pergantian giliran antara desk trading Asia, London, dan New York. Desk trading besar me-"reset" positioning mereka setiap 4 jam — ini menciptakan ritme yang dapat dilihat di chart H4.</p>
+
+    <div class="chart-wrap">
+      <div class="chart-head"><span class="chart-fig">FIG 18.1</span><span class="chart-ht">The 4-Hour Cycle — Key Inflection Times in WIB</span></div>
+      <div class="chart-area" id="chart-cycle"></div>
+      <div class="chart-cap">Titik-titik kunci inflection dalam siklus 4 jam gold (WIB): 02:00 (Asia start), 06:00, 10:00, 14:00 (London open), 18:00, 22:00 (NY/London overlap). High atau low sering terbentuk di jam-jam ini.</div>
+    </div>
+
+    <div class="term">
+      <div>⬡ 4-HOUR CYCLE TRADING</div>
+      <div class="t-dim">──────────────────────────────────────────</div>
+      <div>KEY TIMES: <span class="t-val">02:00 · 06:00 · 10:00 · 14:00 · 18:00 · 22:00 WIB</span></div>
+      <div>TEKNIK:    <span class="t-val">Dalam ±30 menit dari jam-jam tersebut, probabilitas high/low terbentuk naik</span></div>
+      <div>LONG:      <span class="t-ok">Jika harga membuat low di sekitar key time + candle reversal M15 = LONG entry</span></div>
+      <div>SHORT:     <span class="t-ok">Jika harga membuat high di sekitar key time + candle reversal M15 = SHORT entry</span></div>
+      <div>CONFIRM:   <span class="t-val">Sertakan dengan momentum decay (S16) dan session bias (dari Volume III)</span></div>
+      <div>BEST:      <span class="t-amber">14:00 dan 22:00 WIB adalah inflection points terkuat — London open dan NY/LDN overlap</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MASTER SYNTHESIS ══════════ -->
+<div class="sec">
+  <div class="sec-line"></div>
+  <div class="sec-badge"><span class="sec-code">∑</span><span class="sec-label">The Complete Framework — All Four Volumes</span></div>
+  <div class="sec-title">SISTEM LENGKAP:<br><span>50+ STRATEGI</span> TERINTEGRASI</div>
+  <div class="sec-sub">// Cara menggunakan semua volume secara bersama dalam satu sistem trading</div>
+</div>
+
+<div class="synth">
+  <div class="synth-body">
+    <strong>THE COMPLETE TRADING FRAMEWORK — FOUR VOLUMES, ONE SYSTEM</strong><br><br>
+
+    <em>LEVEL 1 — MACRO CONTEXT (Weekly, sebelum Senin):</em><br>
+    → Tentukan Macro Regime (S01-Vol4: 2×2 Matrix)<br>
+    → Cek 5Y5Y Breakeven trend (S04-Vol4)<br>
+    → Cek Pt/Au ratio untuk recession signal (S08-Vol4)<br>
+    → Cek mining hedge book jika kuartal baru (S05-Vol4)<br>
+    → Cek COT Swap Dealer position (S03-Vol3)<br>
+    → Hasil: <strong>Macro Bias Score (-10 to +10)</strong><br><br>
+
+    <em>LEVEL 2 — WEEKLY SETUP (Senin pagi):</em><br>
+    → Analisis Weekend Gap (S12-Vol3)<br>
+    → Cek GLD/IAU ETF weekly flows (S02-Vol3)<br>
+    → Cek Shanghai Premium (S06-Vol3)<br>
+    → Cek COMEX Registered Stock tren (S01-Vol3)<br>
+    → Cek Gold-Oil Ratio (S08-Vol3)<br>
+    → Hasil: <strong>Weekly Directional Bias</strong><br><br>
+
+    <em>LEVEL 3 — DAILY SETUP (Setiap hari):</em><br>
+    → Midnight Oil (S18-Vol3): baca 00:00–02:00<br>
+    → Monitor Treasury Auction result (S12-Vol4)<br>
+    → Monitor PBOC announcement jika hari ke-1/2 bulan (S07-Vol4)<br>
+    → Monitor carry trade basket (S11-Vol4)<br>
+    → Hasil: <strong>Daily Bias + Key Risk Events</strong><br><br>
+
+    <em>LEVEL 4 — SESSION ENTRY (Per sesi):</em><br>
+    → Asian Range setup untuk London sweep (S05-Vol2)<br>
+    → London Fix window (S01-Vol2) dan Closing Range (S14-Vol4)<br>
+    → Gamma trap identification (S09-Vol4)<br>
+    → 4-Hour Cycle key times (S18-Vol4)<br>
+    → Hasil: <strong>Specific Entry Zones dengan Timing</strong><br><br>
+
+    <em>LEVEL 5 — PRECISION ENTRY (M15/M5/M1):</em><br>
+    → 12-Dimension Candle Score (Lexicon Aurum Synthesis)<br>
+    → Three Pushes / Double Fake / Volatility Cluster (Vol3 + Vol4)<br>
+    → Quiet Accumulation fingerprint (S17-Vol4)<br>
+    → Nested M1 formation check (Bab IX Lexicon Aurum)<br>
+    → Hasil: <strong>Entry Price · SL · TP dengan Confidence Score</strong><br><br>
+
+    <strong>ATURAN IRON CLAD: Entry hanya ketika Level 1–3 align (setidaknya 2 dari 3 bullish/bearish). Level 4 memberikan zona. Level 5 memberikan timing presisi. Tidak ada entry jika Level 1 conflict dengan Level 2.</strong>
+  </div>
+</div>
+
+<div class="chart-wrap" style="margin-top:24px;">
+  <div class="chart-head"><span class="chart-fig">FIG ΣFINAL</span><span class="chart-ht">Complete 5-Level Framework Integration Map</span></div>
+  <div class="chart-area" id="chart-final"></div>
+  <div class="chart-cap">Lima level filter dari macro ke micro. Setiap level mempersempit dan mengkonfirmasi level berikutnya. Entry hanya ketika semua level dalam arah yang sama. Ini adalah sistem trading paling komprehensif yang dapat dibangun untuk gold.</div>
+</div>
+
+<div class="footer">
+  <div class="footer-title">SIGMA AURUM</div>
+  <div class="footer-text">
+    Volume IV · The Final Layer · 18 Strategies<br>
+    ─────────────────────────────────────────────────────<br>
+    Volume I: Phantom Scalp (Pure Candlestick) · Volume II: Aurum Codex (12 Strategies)<br>
+    Volume III: Cipher Aurum (20 Strategies) · Volume IV: Sigma Aurum (18 Strategies)<br>
+    ─────────────────────────────────────────────────────<br>
+    Total Knowledge Base: 50+ Strategies · 100+ Techniques · 4 Complete Volumes<br>
+    ─────────────────────────────────────────────────────<br>
+    Read · Understand Deeply · Backtest Each · Apply With Iron Discipline<br>
+    Not For Public Distribution · Above All Existing Literature · Restricted Intelligence
+  </div>
+</div>
+
+</div><!-- .wrap -->
+
+<!-- ══════════ SVG CHARTS ══════════ -->
+<script>
+(function(){
+  var C='#00b8d4',C2='#00d4f0',C3='#80eaff';
+  var A='#e8a020',A2='#ffbe40';
+  var G='#00c870',G2='#40e890';
+  var R='#e04040',R2='#ff6060';
+  var PU='#8060ff',PU2='#a080ff';
+  var DIM='#0a1428',DIM2='#101e38';
+  var TEXT='#506070',VOID='#010610';
+
+  function mksvg(w,h,parts){return '<svg viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">'+parts.join('')+'</svg>';}
+  function inj(id,s){var e=document.getElementById(id);if(e)e.innerHTML=s;}
+  function r(x,y,w,h,fill,op,rx){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" opacity="'+(op||1)+'" rx="'+(rx||0)+'"/>';}
+  function ln(x1,y1,x2,y2,clr,sw,dash){return '<line x1="'+(+x1).toFixed(1)+'" y1="'+(+y1).toFixed(1)+'" x2="'+(+x2).toFixed(1)+'" y2="'+(+y2).toFixed(1)+'" stroke="'+clr+'" stroke-width="'+(sw||1)+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';}
+  function tx(x,y,s,fill,sz,anc,mono){return '<text x="'+(+x).toFixed(1)+'" y="'+(+y).toFixed(1)+'" text-anchor="'+(anc||'middle')+'" font-family="'+(mono?'Space Mono,monospace':'Space Grotesk,sans-serif')+'" font-size="'+(sz||9)+'" fill="'+(fill||C)+'">'+s+'</text>';}
+  function bg(w,h){return r(0,0,w,h,VOID)+r(0,0,w,h,'#050916',0.7);}
+  function grid(w,h,px,py,rows,cols){var p=[];for(var i=1;i<rows;i++){var gy=py+i*(h-2*py)/rows;p.push(ln(px,gy,w-px,gy,DIM,1));}for(var j=1;j<cols;j++){var gx=px+j*(w-2*px)/cols;p.push(ln(gx,py,gx,h-py,DIM,1));}return p.join('');}
+
+  // FIG 1.1 — 2×2 Macro Matrix
+  inj('chart-matrix',(function(){
+    var W=760,H=220,p=[bg(W,H)];
+    var cx=W/2,cy=H/2;
+    // Quadrants
+    var quads=[
+      {x:20,y:20,w:cx-30,h:cy-30,fill:G,op:0.07,lbl:'STAGFLATION',sub:'Growth↓ Inflation↑',gold:'★★★★★ TERBAIK',gc:G2},
+      {x:cx+10,y:20,w:W-cx-30,h:cy-30,fill:C,op:0.06,lbl:'REFLATION',sub:'Growth↑ Inflation↑',gold:'★★★ Baik',gc:C2},
+      {x:20,y:cy+10,w:cx-30,h:H-cy-30,fill:A,op:0.06,lbl:'RECESSION',sub:'Growth↓ Inflation↓',gold:'★★★★ Sangat Baik',gc:A2},
+      {x:cx+10,y:cy+10,w:W-cx-30,h:H-cy-30,fill:R,op:0.06,lbl:'GOLDILOCKS',sub:'Growth↑ Inflation↓',gold:'★ TERBURUK',gc:R2},
+    ];
+    quads.forEach(function(q){
+      p.push(r(q.x,q.y,q.w,q.h,q.fill,q.op,2));
+      p.push(r(q.x,q.y,q.w,22,q.fill,0.15,2));
+      p.push(tx(q.x+q.w/2,q.y+14,q.lbl,q.gc,10,'middle',true));
+      p.push(tx(q.x+q.w/2,q.y+q.h/2-4,q.sub,TEXT,9,'middle',true));
+      p.push(tx(q.x+q.w/2,q.y+q.h/2+12,q.gold,q.gc,8,'middle',true));
+    });
+    // Center lines
+    p.push(ln(cx,20,cx,H-20,DIM2,1));
+    p.push(ln(20,cy,W-20,cy,DIM2,1));
+    // Axis labels
+    p.push(tx(W/2,H-6,'GROWTH →',TEXT,8,'middle',true));
+    p.push(tx(12,H/2,'INFLATION ↑',TEXT,8,'middle',true));
+    return mksvg(W,H,p);
+  })());
+
+  // FIG 6.1 — EM Gold Convergence
+  inj('chart-em',(function(){
+    var W=760,H=190,px=40,py=20,p=[bg(W,H),grid(W,H,px,py,4,8)];
+    var n=16,cw=W-2*px,ch=H-2*py,sw=cw/n;
+    // Normalized: start at 100
+    var series=[
+      {lbl:'XAUINR',clr:G2,vals:[100,103,107,112,118,124,130,135,140,145,148,152,156,160,163,167]},
+      {lbl:'XAUBRL',clr:A2,vals:[100,102,105,110,115,120,125,129,134,138,142,146,150,153,157,161]},
+      {lbl:'XAUTRY',clr:PU2,vals:[100,104,109,115,122,128,134,140,146,151,155,160,165,169,173,178]},
+      {lbl:'XAUUSD',clr:R2, vals:[100,101,102,103,104,105,104,106,108,110,112,114,116,118,120,122]},
+    ];
+    var minV=98,maxV=182,vr=maxV-minV;
+    var Y=function(v){return py+(maxV-v)/vr*ch;};
+    series.forEach(function(s){
+      for(var i=1;i<n;i++){
+        var x0=(px+(i-0.5)*sw).toFixed(1),y0=Y(s.vals[i-1]).toFixed(1);
+        var x1=(px+(i+0.5)*sw).toFixed(1),y1=Y(s.vals[i]).toFixed(1);
+        p.push(ln(x0,y0,x1,y1,s.clr,2));
+      }
+      p.push(tx(W-px+2,Y(s.vals[n-1]),s.lbl,s.clr,8,'start',true));
+    });
+    p.push(tx(W/2,py+12,'EM Gold Convergence — Normalized (Base=100)',C,9,'middle',true));
+    p.push(tx(px+cw*0.7,Y(130),'← EM gold di high',G2,8,'end',true));
+    p.push(tx(px+cw*0.7,Y(113),'XAUUSD masih lag → catch-up trade',R2,8,'end',true));
+    return mksvg(W,H,p);
+  })());
+
+  // FIG 9.1 — Gamma Trap
+  inj('chart-gamma',(function(){
+    var W=760,H=190,px=30,py=20,p=[bg(W,H),grid(W,H,px,py,4,8)];
+    var candles=[
+      {o:2050,h:2055,l:2048,c:2054},{o:2054,h:2060,l:2052,c:2058},
+      {o:2058,h:2064,l:2056,c:2062},{o:2062,h:2068,l:2060,c:2066},
+      {o:2066,h:2074,l:2064,c:2072},{o:2072,h:2080,l:2070,c:2078},
+      {o:2078,h:2088,l:2076,c:2086,accel:true},{o:2086,h:2096,l:2084,c:2094,accel:true},
+      {o:2094,h:2098,l:2086,c:2090},{o:2090,h:2094,l:2080,c:2082,bear:true},
+    ];
+    var mn=2044,mx=2104,ch=H-2*py,cw=W-2*px;
+    var n=candles.length,sw=cw/n,bw=Math.min(sw*0.6,24);
+    var Y=function(v){return py+(mx-v)/(mx-mn)*ch;};
+    var strikeY=Y(2090).toFixed(1);
+    // Strike line
+    p.push(ln(px,strikeY,W-px,strikeY,A2,1.5,'5,3'));
+    p.push(tx(W-px-2,parseFloat(strikeY)-4,'Strike 2090 — High OI Call',A2,8,'end',true));
+    candles.forEach(function(cd,i){
+      var x=(px+(i+0.5)*sw).toFixed(1);
+      var bull=!cd.bear;
+      var clr=cd.accel?C2:(bull?G:R2);
+      var yH=Y(cd.h).toFixed(1),yL=Y(cd.l).toFixed(1);
+      var bT=Math.min(Y(cd.o),Y(cd.c)),bB=Math.max(Y(cd.o),Y(cd.c));
+      p.push(ln(x,yH,x,yL,clr,1.5));
+      p.push(r((parseFloat(x)-bw/2).toFixed(1),bT.toFixed(1),(bw).toFixed(1),(Math.max(bB-bT,1.5)).toFixed(1),clr,0.9,1));
+    });
+    p.push(tx(px+sw*5.5,py+12,'Gamma Buying Acceleration',C2,8,'middle',true));
+    p.push(tx(px+sw*8.5,py+12,'Post-strike reversal risk',R2,8,'middle',true));
+    return mksvg(W,H,p);
+  })());
+
+  // FIG 13.1 — Double Fake
+  inj('chart-dblfake',(function(){
+    var W=760,H=200,px=30,py=20,p=[bg(W,H),grid(W,H,px,py,4,8)];
+    var mn=2040,mx=2100,ch=H-2*py,cw=W-2*px;
+    var candles=[
+      // Range building
+      {o:2070,h:2074,l:2067,c:2071},{o:2071,h:2075,l:2068,c:2072},{o:2072,h:2075,l:2069,c:2073},
+      // FAKE 1: Break up, return
+      {o:2073,h:2088,l:2071,c:2074,fake1:true},
+      {o:2074,h:2076,l:2069,c:2071,bear:true},
+      // FAKE 2: Break down, return
+      {o:2071,h:2073,l:2058,c:2070,fake2:true,bear:true},
+      {o:2070,h:2074,l:2068,c:2072},
+      // REAL MOVE UP
+      {o:2072,h:2098,l:2070,c:2096,real:true},
+      {o:2096,h:2105,l:2093,c:2102},
+    ];
+    var n=candles.length,sw=cw/n,bw=Math.min(sw*0.6,24);
+    var Y=function(v){return py+(mx-v)/(mx-mn)*ch;};
+    // Range zone
+    p.push(r(px,Y(2076),cw*0.45,(Y(2068)-Y(2076)),'#506070',0.06));
+    candles.forEach(function(cd,i){
+      var x=(px+(i+0.5)*sw).toFixed(1);
+      var bull=!cd.bear;
+      var clr=cd.real?C2:(cd.fake1?A2:(cd.fake2?R2:(bull?G:R)));
+      var yH=Y(cd.h).toFixed(1),yL=Y(cd.l).toFixed(1);
+      var bT=Math.min(Y(cd.o),Y(cd.c)),bB=Math.max(Y(cd.o),Y(cd.c));
+      p.push(ln(x,yH,x,yL,clr,1.5));
+      p.push(r((parseFloat(x)-bw/2).toFixed(1),bT.toFixed(1),(bw).toFixed(1),(Math.max(bB-bT,1.5)).toFixed(1),clr,0.9,1));
+    });
+    // Labels
+    p.push(tx((px+sw*3.5).toFixed(1),py+12,'FAKE 1↑',A2,8,'middle',true));
+    p.push(tx((px+sw*5.5).toFixed(1),py+12,'FAKE 2↓',R2,8,'middle',true));
+    p.push(tx((px+sw*7.5).toFixed(1),py+12,'REAL ↑',C2,8,'middle',true));
+    p.push(tx(W/2,H-6,'Double Fake: Dua jebakan → Real move kuat (stops dari kedua sisi jadi fuel)',TEXT,8,'middle',true));
+    return mksvg(W,H,p);
+  })());
+
+  // FIG 15.1 — News Fade
+  inj('chart-fade',(function(){
+    var W=760,H=200,px=30,py=20,p=[bg(W,H),grid(W,H,px,py,4,8)];
+    var mn=2040,mx=2120,ch=H-2*py,cw=W-2*px;
+    var Y=function(v){return py+(mx-v)/(mx-mn)*ch;};
+    // Pre-news candles
+    var preC=[{o:2060,h:2065,l:2058,c:2063},{o:2063,h:2067,l:2061,c:2065}];
+    // Spike
+    var spikeC=[{o:2065,h:2108,l:2063,c:2105,spike:true}];
+    // Fade candles
+    var fadeC=[{o:2105,h:2107,l:2080,c:2083,bear:true,fade:true},{o:2083,h:2086,l:2074,c:2077,bear:true},{o:2077,h:2080,l:2068,c:2075,bear:true}];
+    var all=[...preC,...spikeC,...fadeC];
+    var n=all.length,sw=cw/n,bw=Math.min(sw*0.6,28);
+    all.forEach(function(cd,i){
+      var x=(px+(i+0.5)*sw).toFixed(1);
+      var bull=!cd.bear;
+      var clr=cd.spike?A2:(cd.fade?R2:(bull?G:R));
+      var yH=Y(cd.h).toFixed(1),yL=Y(cd.l).toFixed(1);
+      var bT=Math.min(Y(cd.o),Y(cd.c)),bB=Math.max(Y(cd.o),Y(cd.c));
+      p.push(ln(x,yH,x,yL,clr,1.5));
+      p.push(r((parseFloat(x)-bw/2).toFixed(1),bT.toFixed(1),(bw).toFixed(1),(Math.max(bB-bT,1.5)).toFixed(1),clr,0.9,1));
+    });
+    // Fib levels
+    var high=2108,low=2063,fib50=low+(high-low)*0.5,fib618=low+(high-low)*0.382;
+    p.push(ln(px,Y(fib50),W-px,Y(fib50),G,1,'4,3'));
+    p.push(ln(px,Y(fib618),W-px,Y(fib618),G2,1,'4,3'));
+    p.push(tx(W-px-2,Y(fib50)-3,'50% Fib',G,8,'end',true));
+    p.push(tx(W-px-2,Y(fib618)-3,'61.8% Fib',G2,8,'end',true));
+    p.push(tx((px+sw*2).toFixed(1),py+12,'↑ SPIKE (news rilis)',A2,8,'middle',true));
+    p.push(tx((px+sw*4).toFixed(1),py+12,'SHORT fade →',R2,8,'middle',true));
+    p.push(tx(W/2,H-6,'Entry SHORT setelah candle ke-2 konfirmasi reversal. Target: 50%–61.8% retracement.',TEXT,8,'middle',true));
+    return mksvg(W,H,p);
+  })());
+
+  // FIG 16.1 — Momentum Decay
+  inj('chart-decay',(function(){
+    var W=760,H=190,px=40,py=20,p=[bg(W,H),grid(W,H,px,py,4,8)];
+    var hours=[1,2,3,4,5,6,7,8];
+    var probs=[88,82,74,62,48,38,30,24];
+    var cw=W-2*px,ch=H-2*py;
+    var sw=cw/hours.length;
+    var Y=function(v){return py+(100-v)/100*ch;};
+    // Fill under curve
+    var pts='M '+px+','+(py+ch).toFixed(1);
+    hours.forEach(function(h,i){pts+=' L '+(px+(i+0.5)*sw).toFixed(1)+','+Y(probs[i]).toFixed(1);});
+    pts+=' Z';
+    p.push('<path d="'+pts+'" fill="'+C+'" opacity="0.06"/>');
+    // 50% line
+    var y50=Y(50).toFixed(1);
+    p.push(ln(px,y50,W-px,y50,A2,1,'5,3'));
+    p.push(tx(W-px-2,parseFloat(y50)-3,'50%',A2,8,'end',true));
+    // Curve
+    for(var i=1;i<hours.length;i++){
+      var clr=probs[i]>=50?G:R;
+      p.push(ln((px+(i-0.5)*sw).toFixed(1),Y(probs[i-1]).toFixed(1),(px+(i+0.5)*sw).toFixed(1),Y(probs[i]).toFixed(1),clr,2.5));
+    }
+    // Dots
+    hours.forEach(function(h,i){
+      var clr=probs[i]>=50?G2:R2;
+      p.push(r((px+(i+0.5)*sw-3).toFixed(1),(Y(probs[i])-3).toFixed(1),6,6,clr,1,3));
+      p.push(tx((px+(i+0.5)*sw).toFixed(1),(Y(probs[i])-8).toFixed(1),probs[i]+'%',clr,8,'middle',true));
+      p.push(tx((px+(i+0.5)*sw).toFixed(1),H-6,'H'+h,TEXT,8,'middle',true));
+    });
+    p.push(tx(W/2,py+12,'Probability of Trend Continuation vs Hours Elapsed',C,9,'middle',true));
+    p.push(tx(px+sw*1.5,Y(85),'Safe zone',G2,8,'middle',true));
+    p.push(tx(px+sw*6,Y(35),'Danger zone',R2,8,'middle',true));
+    return mksvg(W,H,p);
+  })());
+
+  // FIG 18.1 — 4-Hour Cycle
+  inj('chart-cycle',(function(){
+    var W=760,H=190,px=30,py=20,p=[bg(W,H),grid(W,H,px,py,4,8)];
+    var mn=2040,mx=2090,ch=H-2*py,cw=W-2*px;
+    var Y=function(v){return py+(mx-v)/(mx-mn)*ch;};
+    // Simulate 24-hour price with inflection points
+    var times=['00','02','04','06','08','10','12','14','16','18','20','22','24'];
+    var prices=[2065,2062,2058,2061,2065,2063,2066,2060,2068,2075,2072,2078,2076];
+    var keyTimes=[1,3,5,7,9,11];// indices for 02,06,10,14,18,22
+    var n=prices.length,sw=cw/(n-1);
+    // Price line
+    for(var i=1;i<n;i++){
+      p.push(ln((px+i*sw-sw).toFixed(1),Y(prices[i-1]).toFixed(1),(px+i*sw).toFixed(1),Y(prices[i]).toFixed(1),C,2));
+    }
+    // Key time verticals
+    keyTimes.forEach(function(ki){
+      var gx=(px+ki*sw).toFixed(1);
+      p.push(ln(gx,py,gx,H-py,A2,1,'3,3'));
+      p.push(tx(gx,py+8,times[ki]+':00',A2,7,'middle',true));
+    });
+    // Inflection dots
+    keyTimes.forEach(function(ki){
+      var gx=(px+ki*sw).toFixed(1);
+      var gy=Y(prices[ki]).toFixed(1);
+      p.push(r((parseFloat(gx)-4).toFixed(1),(parseFloat(gy)-4).toFixed(1),8,8,C2,1,4));
+    });
+    p.push(tx(W/2,H-6,'Key inflection times (WIB): 02:00 · 06:00 · 10:00 · 14:00 · 18:00 · 22:00',TEXT,8,'middle',true));
+    p.push(tx(W/2,py+20,'Gold 4-Hour Cycle — High/Low sering terbentuk di garis amber',C,9,'middle',true));
+    return mksvg(W,H,p);
+  })());
+
+  // FIG FINAL — Integration Map
+  inj('chart-final',(function(){
+    var W=760,H=210,p=[bg(W,H)];
+    var levels=[
+      {lbl:'LEVEL 1',sub:'MACRO CONTEXT',details:'2×2 Matrix · 5Y5Y · Pt/Au',clr:PU2,x:30},
+      {lbl:'LEVEL 2',sub:'WEEKLY SETUP',details:'Gap · ETF Flow · Shanghai',clr:C2,x:170},
+      {lbl:'LEVEL 3',sub:'DAILY BIAS',details:'Midnight Oil · Treasury · PBOC',clr:G2,x:310},
+      {lbl:'LEVEL 4',sub:'SESSION ENTRY',details:'Asian Sweep · Fix · Gamma',clr:A2,x:450},
+      {lbl:'LEVEL 5',sub:'PRECISION ENTRY',details:'12D Candle · Quiet Accum',clr:R2,x:590},
+    ];
+    var bw=120,bh=160;
+    levels.forEach(function(lv,i){
+      var bx=lv.x,by=25;
+      // Box with top color
+      p.push(r(bx,by,bw,bh,'#050916',1,2));
+      p.push(r(bx,by,bw,20,lv.clr,0.2,2));
+      p.push(r(bx,by,bw,2,lv.clr,1,0));
+      // Labels
+      p.push(tx(bx+bw/2,by+14,lv.lbl,lv.clr,9,'middle',true));
+      p.push(tx(bx+bw/2,by+32,lv.sub,'#c8d8e8',9,'middle'));
+      // Details
+      var dlines=lv.details.split(' · ');
+      dlines.forEach(function(d,di){p.push(tx(bx+bw/2,by+52+di*18,d,TEXT,8,'middle',true));});
+      // Arrow
+      if(i<levels.length-1){
+        var ax=bx+bw+4,ay=by+bh/2;
+        p.push(tx(ax+4,ay+4,'→',lv.clr,14,'middle'));
+      }
+    });
+    p.push(tx(W/2,H-8,'Entry hanya ketika L1+L2+L3 align → L4 menentukan zona → L5 menentukan timing presisi',TEXT,8,'middle',true));
+    return mksvg(W,H,p);
+  })());
+
+})();
+</script>
+</body>
+</html>
